@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DEMO_MODE=${DEMO_MODE:-true}
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-production-use-at-least-32-random-bytes}
+      - DATABASE_URL=sqlite:///./data/listingflow.db
+      - STORAGE_DIR=/app/storage
+      - ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+    volumes:
+      - listingflow_db:/app/data
+      - listingflow_storage:/app/storage
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - BACKEND_INTERNAL_URL=http://backend:8000
+    depends_on:
+      - backend
+
+volumes:
+  listingflow_db:
+  listingflow_storage:

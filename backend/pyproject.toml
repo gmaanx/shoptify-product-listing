@@ -1,0 +1,31 @@
+[project]
+name = "listingflow-ai-backend"
+version = "1.0.0"
+description = "ListingFlow AI — Shopify Product Listing Automation Backend"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.166.0",
+    "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "onnxruntime>=1.32.0",
+    "opencv-python-headless>=5.1.0.95",
+    "pillow>=13.0.0",
+    "pydantic-settings>=2.16.4",
+    "pyjwt>=2.15.1",
+    "python-multipart>=0.0.34",
+    "rembg>=2.0.90",
+    "sqlalchemy>=2.1.10",
+    "uvicorn[standard]>=0.56.0",
+    "zxing-cpp>=3.2.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
